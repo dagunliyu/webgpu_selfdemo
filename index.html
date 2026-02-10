@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>WebGPU Triangle Demo</title>
+    <style>
+      body { margin: 0; background-color: #222; color: #eee; font-family: sans-serif; }
+      canvas.emscripten { border: 0 none; background-color: black; display: block; margin: 20px auto; }
+      #status { text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1 style="text-align: center;">WebGPU Triangle</h1>
+    <div id="status">Loading...</div>
+    <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
+    
+    <script type='text/javascript'>
+      var Module = {
+        print: (function() {
+          return function(text) {
+            console.log(text);
+          };
+        })(),
+        printErr: function(text) {
+          console.error(text);
+        },
+        canvas: (function() {
+          var canvas = document.getElementById('canvas');
+          return canvas;
+        })(),
+        setStatus: function(text) {
+            document.getElementById('status').innerText = text;
+        },
+        onRuntimeInitialized: function() {
+            document.getElementById('status').innerText = "Running (Check WebGPU support in your browser)";
+        }
+      };
+    </script>
+    <script async type="text/javascript" src="triangle_web.js"></script>
+  </body>
+</html>
